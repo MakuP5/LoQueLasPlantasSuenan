@@ -1,1 +1,47 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lo que las plantas sueñan</title><link rel="stylesheet" href="css/styles.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body><main id="stage"></main><header><small>LO QUE LAS PLANTAS SUEÑAN / 01</small><h1>Planeta Semilla</h1><p>Jardín onírico · laboratorio audiovisual</p></header><aside id="panel"><label class="upload">Cargar canción<input id="file" type="file" accept="audio/*"></label><audio id="audio" controls preload="metadata"></audio><button id="playAudio" disabled>▶ Reproducir canción</button><div id="status" role="status">Modo contemplativo · carga un audio para comenzar</div><div id="visualStatus" role="status"></div><div id="diagnostic"></div><button id="retry3d">Reintentar Three.js</button><div class="meters"><span>Graves<progress id="bass" max="1" value="0"></progress></span><span>Medios<progress id="mid" max="1" value="0"></progress></span><span>Agudos<progress id="treble" max="1" value="0"></progress></span></div><label>Paleta<select id="palette"><option value="forest">Bosque cósmico</option><option value="aurora">Aurora alienígena</option><option value="abyss">Jardín abisal</option><option value="gold">Ruinas celestes</option></select></label><label>Sensibilidad<input id="sensitivity" type="range" min="0" max="3" step=".05" value="1.4"></label><label>Complejidad<input id="complexity" type="range" min=".1" max="1" step=".05" value=".75"></label><label>Bloom<input id="bloom" type="range" min="0" max="2" step=".05" value=".7"></label><div class="buttons"><button id="present">Proyección</button><button id="reset">Reiniciar jardín</button></div></aside><button id="exit">Salir · Esc</button><footer>ARTE GENERATIVO / WEB AUDIO + THREE.JS</footer><script type="module" src="js/main.js"></script></body></html>
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#285a62">
+<title>Jardín abisal | Lo que las plantas sueñan</title>
+<meta name="description" content="A drifting journey through a giant kelp forest. Translucent golden blades, ocean currents and scattering sunlight, rendered with WebGPU meshlets.">
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{
+    "three":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.webgpu.js",
+    "three/webgpu":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.webgpu.js",
+    "three/tsl":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.tsl.js",
+    "three/addons/":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/"
+  }}</script>
+  <!-- Fetch the CDN modules in parallel rather than as a five-level import chain. Keep in step with the import map. -->
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.webgpu.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.tsl.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.core.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/pipelines/MeshletDrawingPipeline.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/utils/MeshletGeometryUtils.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/libs/meshopt_clusterizer.module.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/libs/meshopt_simplifier.module.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/lights/SunLight.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/lights/SunLightShadow.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/lights/SunLightNode.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/lights/SunShadowNode.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/tsl/display/FXAANode.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/libs/lil-gui.module.min.js">
+</head><body>
+<main><canvas tabindex="0" aria-label="A giant kelp forest. Drag to look around, scroll to change depth, W A S D or arrow keys to swim, Q and E to sink and rise, Shift to swim faster. Space pauses, R returns to the flight, H hides controls."></canvas></main>
+<header>LO QUE LAS PLANTAS SUEÑAN <span> / 02 · v0.2.0</span><h1>Jardín abisal</h1><p>Ecosistemas oníricos sonoros</p></header>
+<p id="controls"><span class="keys"><b>Drag</b> look · <b>Scroll</b> dive · <b>WASD/arrows</b> swim · <b>Q/E</b> sink/rise · <b>Shift</b> faster<br><b>Space</b> pause · <b>M</b> sound · <b>R</b> restart · <b>H</b> hide</span><span class="touch"><b>Drag</b> look · <b>Pinch</b> swim</span></p>
+<div id="status" role="status">Cultivando el bosque submarino…</div>
+<aside id="music-panel" aria-label="Controles musicales"><div class="panel-title">PULSO DEL OCÉANO <span id="music-state" role="status">Contemplación</span></div>
+<label class="upload">Seleccionar canción<input id="music-file" type="file" accept="audio/*"></label><div id="track-name">Sin canción seleccionada</div><audio id="music-player" controls preload="metadata"></audio>
+<div class="bands"><label>Graves <progress id="bass" max="1" value="0"></progress></label><label>Medios <progress id="mid" max="1" value="0"></progress></label><label>Agudos <progress id="treble" max="1" value="0"></progress></label></div>
+<label class="range">Sensibilidad <output id="gain-value">1.5</output><input id="music-gain" type="range" min="0" max="3" step="0.1" value="1.5"></label>
+<label class="toggle"><input id="music-reactive" type="checkbox" checked> Ecosistema reactivo</label><div class="music-buttons"><button id="music-flight" disabled>Recorrido</button><button id="music-fullscreen">Proyección</button><button id="music-hide">Ocultar</button></div><p class="credits">Adaptación audiovisual de <a href="https://mrdoob.github.io/codevember-2026/17/" target="_blank" rel="noopener">KELP · mrdoob</a> · MIT</p></aside><button id="music-show" hidden>Mostrar controles · H</button><script type="module" src="bootstrap.js"></script></body></html>

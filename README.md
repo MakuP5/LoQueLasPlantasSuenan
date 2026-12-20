@@ -1,27 +1,13 @@
-# Lo que las plantas sueñan — Planeta Semilla v0.1
-Prototipo de arte audiovisual generativo. Carga audio local; no hay servidor de archivos ni MIDI real todavía.
+# Lo que las plantas sueñan — Jardín abisal v0.2.0
+Adaptación audiovisual del experimento 17 (KELP) de Codevember 2026 por mrdoob. Se conserva el código original de geometría, simulación, iluminación, navegación y renderizado. Licencia MIT en LICENSE; documentación técnica original en README-original.md.
 
-## Ejecutar
-Abrir la carpeta en VS Code y usar Live Server, o ejecutar `python3 -m http.server 8000` desde esta carpeta y abrir http://localhost:8000. Se necesita internet para Three.js 0.170.0 (CDN jsDelivr) y navegador con WebGL 2. No abrir index.html mediante file://. Para GitHub Pages, subir el contenido de esta carpeta a la raíz del repositorio y activar Pages.
+## Arranque
+Sube el contenido de esta carpeta a la raíz de un repositorio nuevo de GitHub, activa Pages desde main / root y abre su URL HTTPS. También sirve Live Server en localhost. No abras index.html mediante file://. No requiere npm ni compilación; necesita Internet para los módulos CDN fijados por el autor, un navegador con WebGPU y una GPU compatible. No existe fallback WebGL en esta adaptación.
 
-## Arquitectura
-- index.html: estructura e import map (versiones fijas).
-- css: estilos.
-- js/core: análisis Web Audio y mapeo artístico independiente.
-- js/objects: planeta, jardín y esporas procedurales.
-- js/scenes: escena Three.js, cámara, lunas, bloom.
-- js/ui: carga local, parámetros, presentación.
-- config: paletas.
-- libs: política de dependencias.
-- assets y shaders: reservados para extensiones; esta versión genera toda la geometría por código.
+Selecciona un archivo local de audio compatible con el navegador y pulsa reproducir si no arranca automáticamente. El archivo no se sube a ningún servidor. Graves: corrientes y cáusticas; medios: corrientes y rayos; agudos: brillo de partículas. Los controles originales son el punto de partida de la modulación, que vuelve suavemente a cero al pausar. Desmarca Ecosistema reactivo para comparar. El sonido ambiental original se silencia mientras hay una canción seleccionada. Recorrido reinicia la cámara; H alterna los controles; Proyección solicita pantalla completa; Escape sale. Arrastra para mirar y usa WASD/flechas para nadar.
 
-El análisis implementa tres bandas, RMS, centroide y flujo espectral; las tres bandas y RMS controlan la escena. Centroide y flujo quedan disponibles para futuras reglas. El crecimiento acumulado depende de medios y energía; se puede reiniciar. La escena mantiene movimiento ambiental en silencio. La proyección es pantalla completa, no calibración geométrica. Las formas de una sesión no son mediciones biológicas.
+## Cambios
+index.html, style.css, bootstrap.js, main.js, marine-snow.js y music.js. Los scripts y pruebas de desarrollo originales no se incluyen en el paquete de publicación. No reemplaza Planeta Semilla; publicar como experiencia separada o en una subcarpeta jardin-abisal.
 
-## Pruebas pendientes
-Comprobar en Chrome/Edge con audio real, verificar respuesta de las bandas, cambio de paleta, pantalla completa, FPS y funcionamiento en GitHub Pages. No se ha realizado una prueba de navegador con GPU en este entorno.
-
-## v0.1.1
-Selecciona un archivo y pulsa Reproducir canción. El audio y los medidores se inicializan independientemente de Three.js. Los errores gráficos y de audio se muestran por separado.
-
-## v0.1.2
-Canvas 2D inmediato como respaldo si falla CDN/WebGL. Diagnóstico de AudioContext, RMS y tiempo. Three.js se carga de forma independiente. Los medidores usan niveles espectrales en dB normalizados.
+## Verificación
+Comprobación estática de sintaxis JavaScript y prueba de bandas FFT. La ejecución WebGPU completa, audio real y rendimiento deben verificarse en el navegador destino.
