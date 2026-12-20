@@ -1,0 +1,1 @@
+export class DreamMapping {constructor(){this.growth=.18;}reset(){this.growth=.18;}update(f,dt,s,playing){const clamp=x=>Math.min(1,Math.max(0,x*s));if(playing)this.growth=Math.min(1,this.growth+dt*(f.mid+f.energy)*.04);return {bass:clamp(f.bass),mid:clamp(f.mid),treble:clamp(f.treble),energy:clamp(f.energy),growth:this.growth};}}
